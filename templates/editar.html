@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Item | Achados e Perdidos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-4">Editar item #{{ item.id }}</h1>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome do item</label>
+                        <input type="text" class="form-control" id="nome" name="nome" value="{{ item.nome }}" maxlength="100" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descricao" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="descricao" name="descricao" rows="4" required>{{ item.descricao }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="local" class="form-label">Local onde foi encontrado</label>
+                        <input type="text" class="form-control" id="local" name="local" value="{{ item.local }}" maxlength="150" required>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="data" class="form-label">Data</label>
+                            <input type="date" class="form-control" id="data" name="data" value="{{ item.data.strftime('%Y-%m-%d') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Disponível" {% if item.status == 'Disponível' %}selected{% endif %}>Disponível</option>
+                                <option value="Devolvido" {% if item.status == 'Devolvido' %}selected{% endif %}>Devolvido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Atualizar</button>
+                        <a href="{{ url_for('detalhe_item', item_id=item.id) }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

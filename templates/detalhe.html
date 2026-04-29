@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Item | Achados e Perdidos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h1 class="h4 mb-1">{{ item.nome }}</h1>
+                        <small class="text-muted">Item #{{ item.id }}</small>
+                    </div>
+                    <div>
+                        {% if item.status == 'Disponível' %}
+                            <span class="badge text-bg-success fs-6">Disponível</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary fs-6">Devolvido</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr>
+
+                <p class="mb-2"><strong>Descrição:</strong></p>
+                <p class="text-secondary">{{ item.descricao }}</p>
+
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <p class="mb-1"><strong>Local:</strong></p>
+                        <p class="text-secondary">{{ item.local }}</p>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <p class="mb-1"><strong>Data:</strong></p>
+                        <p class="text-secondary">{{ item.data.strftime('%d/%m/%Y') }}</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ url_for('editar_item', item_id=item.id) }}" class="btn btn-primary">Editar</a>
+                    <form action="{{ url_for('excluir_item', item_id=item.id) }}" method="post" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este item?');">
+                        <button type="submit" class="btn btn-danger">Excluir</button>
+                    </form>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Voltar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

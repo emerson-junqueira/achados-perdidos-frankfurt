@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Itens | Achados e Perdidos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Itens cadastrados</h1>
+    <a href="{{ url_for('novo_item') }}" class="btn btn-primary">Cadastrar item</a>
+</div>
+
+{% if itens %}
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nome</th>
+                    <th>Local</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in itens %}
+                <tr>
+                    <td class="fw-semibold">{{ item.nome }}</td>
+                    <td>{{ item.local }}</td>
+                    <td>{{ item.data.strftime('%d/%m/%Y') }}</td>
+                    <td>
+                        {% if item.status == 'Disponível' %}
+                            <span class="badge text-bg-success">Disponível</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary">Devolvido</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('detalhe_item', item_id=item.id) }}" class="btn btn-outline-primary btn-sm">Detalhes</a>
+                        <a href="{{ url_for('editar_item', item_id=item.id) }}" class="btn btn-outline-secondary btn-sm">Editar</a>
+                        <form action="{{ url_for('excluir_item', item_id=item.id) }}" method="post" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este item?');">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card border-0 shadow-sm p-4 text-center">
+    <h2 class="h5">Nenhum item cadastrado</h2>
+    <p class="text-muted mb-3">Comece registrando o primeiro item encontrado.</p>
+    <div>
+        <a href="{{ url_for('novo_item') }}" class="btn btn-primary">Cadastrar agora</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

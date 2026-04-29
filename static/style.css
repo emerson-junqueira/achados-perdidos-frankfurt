@@ -1,0 +1,24 @@
+/* Estilo simples com paleta neutra (branco, cinza e azul). */
+
+body {
+    background-color: #f4f6f8;
+    color: #1f2937;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.85rem 0.75rem;
+}
+
+.navbar-brand {
+    font-size: 1rem;
+}
+
+.btn,
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+}
